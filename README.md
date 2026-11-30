@@ -2,7 +2,7 @@
 
 Release candidate v5, 26 November 2026.
 
-A zero-dependency Node.js CLI for CoinMarketCap market-data lookup, deterministic question routing, and local watch-rule evaluation with an optional built-in scheduler. It does not use an LLM, place trades, forecast prices, or deliver alerts to other services. Proposed track: AI Agents and Automation.
+A zero-dependency Node.js CLI for CoinMarketCap market-data lookup, deterministic question routing, and local watch-rule evaluation with an optional built-in scheduler. It does not use an LLM, place trades, forecast prices, or deliver alerts to other services. Proposed track: Markets and Trading Tools.
 
 ## Run locally
 
