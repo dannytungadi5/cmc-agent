@@ -4,6 +4,8 @@ Release candidate v5, 26 November 2026.
 
 A zero-dependency Node.js CLI for CoinMarketCap market-data lookup, deterministic question routing, and local watch-rule evaluation with an optional built-in scheduler. It does not use an LLM, place trades, forecast prices, or deliver alerts to other services. Proposed track: Markets and Trading Tools.
 
+Why no LLM: the failure this tool fixes happens before any model reasons: a wrong, stale, or collided price entering a decision loop. cmc-agent is the check an agent runs first: deterministic, reproducible, and auditable down to the request trace. The model still decides; this makes sure it decides on a number that was verified.
+
 ## Run locally
 
 Requires Node.js 18 or later. Extract the source archive and open its folder.
@@ -58,7 +60,7 @@ result 0-100 with an explainable breakdown:
 
 Verdicts: score >= 75 TRUSTED, 45-74 CAUTION, < 45 UNRELIABLE. The score measures
 data trustworthiness for automation and trading decisions; it is not financial
-advice. Live example: `verify BTC` -> 96/100 TRUSTED (9 active matches resolved
+advice. Live example (26 Nov 2026): `verify BTC` -> 96/100 TRUSTED (9 active matches resolved
 to rank #1), `verify USDT` -> 90/100 TRUSTED (peg deviation 0.13%).
 
 ## Machine output and trace
@@ -76,8 +78,8 @@ Trace records endpoint, query parameters, request time, response time when suppl
 
 ## Calling cmc-agent from another program
 
-Every command is scriptable: one JSON document on stdout, structured errors and
-the tool trace on stderr, exit code 0 on success and nonzero on any failure. A
+Every command is scriptable: one JSON document on stdout, structured errors on
+stderr (plus a request trace with `--trace`), exit code 0 on success and nonzero on any failure. A
 caller only needs to spawn the process and parse stdout.
 
 ```js
@@ -92,7 +94,7 @@ function run(...args) {
 const v = run("verify", "BTC");
 if (v.trust_score < 75) throw new Error(`untrusted data: ${v.trust_score} (${v.verdict})`);
 const p = run("price", "BTC");
-console.log(`BTC $${p.assets[0].usd} verified at trust ${v.trust_score}`);
+console.log(`BTC $${p[0].price} verified at trust ${v.trust_score}`);
 ```
 
 ```python
@@ -158,7 +160,7 @@ session); 1 = error. A shell can react directly, for example
 
 `bash demo.sh` runs live lookups and an isolated temporary watchlist, then removes the temporary state. It prints no secret. It requires a valid key and consumes API credits. `mock.cjs` is only a test preload; fixtures are synthetic and are never a fallback for a failed live call. Never present fixture output as live API evidence.
 
-Run `node --test *.test.cjs`. Set `CMC_EVIDENCE_DIR` to a private folder to save raw successful JSON responses with their endpoint and parameters, never authentication headers. Do not include personal account endpoints in evidence. Offline regression fixtures are separate from fresh live validation. The v4 demo and 16-command live sweep passed on 23 November 2026. The v5 watch scheduler ran against the live API on 26 November 2026: with three BTC rules, a single-shot run fired two alerts and exited 2, and a `--every 20 --max 2` session edge-triggered (cycle 2 printed "no new alerts (2 active)"). Test suite: 63/63.
+Run `node --test *.test.cjs`. Set `CMC_EVIDENCE_DIR` to a private folder to save raw successful JSON responses with their endpoint and parameters, never authentication headers. Do not include personal account endpoints in evidence. Offline regression fixtures are separate from fresh live validation. The v4 demo and 16-command live sweep passed on 23 November 2026. The v5 watch scheduler ran against the live API on 26 November 2026: with three BTC rules, a single-shot run fired two alerts and exited 2, and a `--every 20 --max 2` session edge-triggered (cycle 2 printed "no new alerts (2 active)"). Test suite: 64/64.
 
 ## What the API enabled and where it got in the way
 
