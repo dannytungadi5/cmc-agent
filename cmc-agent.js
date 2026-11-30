@@ -168,7 +168,6 @@ async function cmdMovers(kind, n) {
     limit: n, sort: 'percent_change_24h', sort_dir: kind === 'gainers' ? 'desc' : 'asc', convert: 'USD',
   });
   if (!Array.isArray(data) || !data.length) fail('no movers returned');
-  if (!Array.isArray(data) || !data.length) fail('no listings returned');
   return data.map(quoteRow);
 }
 async function cmdTrending(n) {
