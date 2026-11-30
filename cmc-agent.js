@@ -406,7 +406,7 @@ async function cmdAsk(question) {
     out.tools = [...trace];
     out.answer = rows.slice(0, n).map(r =>
       `${r.symbol} ${fmtUsd(r.price)} 24h ${fmtPct(r.change_24h)}`).join('\n');
-  } else if (wantsGlobal) {
+  } else if (wantsGlobal && (!sym || /global|total|dominance|overview/.test(q))) {
     const g = await cmdGlobal();
     out.tools = [...trace];
     out.answer = `Total crypto market cap ${fmtBig(g.total_market_cap)}, 24h volume ${fmtBig(g.total_volume_24h)}. BTC dominance ${g.btc_dominance.toFixed(1)}%, ETH ${g.eth_dominance.toFixed(1)}%.`;
