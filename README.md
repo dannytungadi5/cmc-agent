@@ -160,6 +160,8 @@ session); 1 = error. A shell can react directly, for example
 
 `bash demo.sh` runs live lookups and an isolated temporary watchlist, then removes the temporary state. It prints no secret. It requires a valid key and consumes API credits. `mock.cjs` is only a test preload; fixtures are synthetic and are never a fallback for a failed live call. Never present fixture output as live API evidence.
 
+The file `1-cmc-agent-demo-narrated-90s.mp4` in this repository is a 90-second cut of the demo. The main demo video is the published one on YouTube (2 min 27 s): https://youtu.be/LOhSIrko4OE
+
 Run `node --test *.test.cjs`. Set `CMC_EVIDENCE_DIR` to a private folder to save raw successful JSON responses with their endpoint and parameters, never authentication headers. Do not include personal account endpoints in evidence. Offline regression fixtures are separate from fresh live validation. The v4 demo and 16-command live sweep passed on 23 November 2026. The v5 watch scheduler ran against the live API on 26 November 2026: with three BTC rules, a single-shot run fired two alerts and exited 2, and a `--every 20 --max 2` session edge-triggered (cycle 2 printed "no new alerts (2 active)"). Test suite: 64/64.
 
 ## What the API enabled and where it got in the way
