@@ -364,13 +364,6 @@ function printDexRow(r) {
   console.log(`${String(r.pair || '-').padEnd(18).slice(0,18)} ${fmtUsd(r.price_usd).padStart(14)}  24h ${fmtPct(r.change_24h).padStart(8)}  vol ${fmtBig(r.volume_24h).padStart(9)}  liq ${fmtBig(r.liquidity).padStart(9)}`);
 }
 
-function resolveSymbol(word) {
-  const w = word.toLowerCase();
-  if (ALIASES[w]) return ALIASES[w];
-  if (/^[A-Za-z]{2,10}$/.test(word)) return word.toUpperCase();
-  return null;
-}
-
 async function cmdAsk(question) {
   const q = question.toLowerCase();
   if (/\b(buy|sell|invest|recommend|should|predict|forecast|tomorrow)\b/.test(q)) fail('ask supports data lookup only, not trading advice or forecasts');
