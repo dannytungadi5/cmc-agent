@@ -21,3 +21,9 @@ for(const mode of ['apierror','http','badjson','missing','network','stale']) tes
 test('losers request ascending server-side order',()=>{const r=run(['losers','2','--json','--trace']);assert.equal(r.status,0,r.stderr);assert.equal(JSON.parse(r.stderr).tools[0].params.sort_dir,'asc');});
 test('ask trending uses the trending endpoint',()=>assert.match(json(['ask','top 2 trending','--json']).tools[0].endpoint,/trending\/latest/));
 test('unsupported ask fails without hallucinated answer',()=>assert.notEqual(run(['ask','should I buy bitcoin?','--json']).status,0));
+test('ask routes a named coin to its quote, and global intents to global metrics',()=>{
+  const ep=q=>json(['ask',q,'--json'],'full').tools[0].endpoint;
+  assert.match(ep('market cap of bitcoin'),/cryptocurrency\/quotes\/latest/);
+  assert.match(ep('global market cap'),/global-metrics/);
+  assert.match(ep('BTC dominance'),/global-metrics/);
+});
